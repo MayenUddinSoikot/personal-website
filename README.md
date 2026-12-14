@@ -7,6 +7,6 @@ Personal website built with [Astro](https://astro.build), hosted on GitHub Pages
 - Photos: `public/photos/` · CV: `public/cv.pdf`
 - Pick the look with `style` in `src/data/site.js`: `coastal`, `soc` or `clean`
 
-Every push to `main` rebuilds and publishes the site automatically.
+Publishing: GitHub Pages serves the `gh-pages` branch, which holds the built site (`npm run build`, then copy `dist/` plus an empty `.nojekyll` file to `gh-pages`). An Actions workflow can replace this once Actions are available on the account.
 
 Local preview: `npm install` then `npm run dev`.
