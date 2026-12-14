@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const files = import.meta.glob('../../content/blog/*.md', { eager: true });
+  return Object.entries(files).map(([path, post]) => ({
+    params: { slug: path.split('/').pop().replace(/\.md$/, '') },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content, frontmatter: fm } = post;
+const date = new Date(fm.date).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={fm.title} description={fm.summary}>
+  <section><div class="wrap prose">
+    <p class="note"><a href="/#blog">← All posts</a> · {date}</p>
+    <h1 style="font-size:clamp(32px,5vw,50px)">{fm.title}</h1>
+    <p class="lead">{fm.summary}</p>
+    <Content />
+  </div></section>
+</Base>
