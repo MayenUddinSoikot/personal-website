@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 // Site look: 'coastal' | 'soc' | 'clean'
-export const style = 'coastal';
+export const style = 'clean';
 
 export const person = {
   name: 'Mayen Uddin',
